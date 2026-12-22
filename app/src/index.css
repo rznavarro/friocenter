@@ -1,0 +1,147 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/sora";
+@import "@fontsource-variable/manrope";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ───────────── Tema "Frío" · FrioCenter ───────────── */
+
+:root {
+  --radius: 0.75rem;
+
+  --background: #f6f9fc;
+  --foreground: #0b1b2b;
+  --card: #ffffff;
+  --card-foreground: #0b1b2b;
+  --popover: #ffffff;
+  --popover-foreground: #0b1b2b;
+
+  --primary: #1d6fb8;            /* azul hielo profundo */
+  --primary-strong: #155a99;     /* hover / degradado */
+  --primary-foreground: #ffffff;
+  --secondary: #e3eef7;
+  --secondary-foreground: #12385c;
+  --muted: #eef5fa;
+  --muted-foreground: #4e6375;
+  --accent: #5cc8e6;             /* celeste escarcha */
+  --accent-foreground: #06283d;
+
+  --destructive: #c93a3a;
+  --success: #17805e;
+  --success-foreground: #ffffff;
+  --warning: #b7791f;
+
+  --border: #d6e4ee;
+  --input: #d6e4ee;
+  --ring: #1d6fb8;
+
+  --shadow-frost: 0 1px 2px rgb(11 27 43 / 0.04), 0 10px 30px -14px rgb(29 111 184 / 0.28);
+  --shadow-frost-lg: 0 2px 4px rgb(11 27 43 / 0.05), 0 24px 60px -20px rgb(29 111 184 / 0.35);
+
+  --chart-1: #1d6fb8;
+  --chart-2: #5cc8e6;
+  --chart-3: #17805e;
+  --chart-4: #12385c;
+  --chart-5: #a9d8ec;
+}
+
+.dark {
+  --background: #08131f;
+  --foreground: #e6f0f7;
+  --card: #0e1d2c;
+  --card-foreground: #e6f0f7;
+  --popover: #0e1d2c;
+  --popover-foreground: #e6f0f7;
+
+  --primary: #4fa3e8;
+  --primary-strong: #2f88d4;
+  --primary-foreground: #04121f;
+  --secondary: #15293d;
+  --secondary-foreground: #cfe3f3;
+  --muted: #122436;
+  --muted-foreground: #8fa6ba;
+  --accent: #5cc8e6;
+  --accent-foreground: #04121f;
+
+  --destructive: #ef6b6b;
+  --success: #3cc293;
+  --success-foreground: #04121f;
+  --warning: #e8b04a;
+
+  --border: #1e3348;
+  --input: #22384e;
+  --ring: #4fa3e8;
+
+  --shadow-frost: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 30px -14px rgb(0 0 0 / 0.6);
+  --shadow-frost-lg: 0 2px 4px rgb(0 0 0 / 0.35), 0 24px 60px -20px rgb(0 0 0 / 0.7);
+}
+
+@theme inline {
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Sora Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --shadow-frost: var(--shadow-frost);
+  --shadow-frost-lg: var(--shadow-frost-lg);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans antialiased;
+  }
+  body {
+    @apply min-h-svh bg-background text-foreground;
+    background-image:
+      radial-gradient(60rem 30rem at 100% -10%, color-mix(in oklab, var(--accent) 14%, transparent), transparent 70%),
+      radial-gradient(40rem 24rem at -10% 0%, color-mix(in oklab, var(--primary) 10%, transparent), transparent 70%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading tracking-tight;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 45%, transparent);
+  }
+}
